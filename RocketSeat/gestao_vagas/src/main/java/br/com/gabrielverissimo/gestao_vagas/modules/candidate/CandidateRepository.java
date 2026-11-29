@@ -6,5 +6,5 @@ import java.util.UUID;
 import org.springframework.data.jpa.repository.JpaRepository;
 
 public interface CandidateRepository extends JpaRepository<CandidateEntity, UUID>{
-    Optional <CandidateEntity> FindByUsernameOrEmail(String username, String email);
+    Optional<CandidateEntity> FindByUsernameOrEmail(String username, String email);
 }
