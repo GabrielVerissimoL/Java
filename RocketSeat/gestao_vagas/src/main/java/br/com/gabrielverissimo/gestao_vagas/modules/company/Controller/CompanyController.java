@@ -11,6 +11,7 @@ import br.com.gabrielverissimo.gestao_vagas.exceptions.UserFoundException;
 import br.com.gabrielverissimo.gestao_vagas.modules.candidate.useCases.CreateCandidateUseCase;
 import br.com.gabrielverissimo.gestao_vagas.modules.company.entities.CompanyEntity;
 import br.com.gabrielverissimo.gestao_vagas.modules.company.useCases.CreateCompanyUseCase;
+import jakarta.validation.Valid;
 
 @RestController
 @RequestMapping("/company")
@@ -25,7 +26,7 @@ public class CompanyController {
     }
 
     @PostMapping("/")
-    public ResponseEntity<Object> create(@RequestBody CompanyEntity companyEntity) {
+    public ResponseEntity<Object> create(@Valid @RequestBody CompanyEntity companyEntity) {
         try {
             var result = this.createCompanyUseCase.execute(companyEntity);
             return ResponseEntity.ok().body(result);
