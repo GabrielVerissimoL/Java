@@ -1,0 +1,36 @@
+package br.com.gabrielverissimo.gestao_vagas.modules.company.Controller;
+
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.http.ResponseEntity;
+import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.RequestBody;
+import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RestController;
+
+import br.com.gabrielverissimo.gestao_vagas.exceptions.UserFoundException;
+import br.com.gabrielverissimo.gestao_vagas.modules.candidate.useCases.CreateCandidateUseCase;
+import br.com.gabrielverissimo.gestao_vagas.modules.company.entities.CompanyEntity;
+import br.com.gabrielverissimo.gestao_vagas.modules.company.useCases.CreateCompanyUseCase;
+
+@RestController
+@RequestMapping("/company")
+public class CompanyController {
+    
+    private final CreateCandidateUseCase createCandidateUseCase;
+    @Autowired
+    private CreateCompanyUseCase createCompanyUseCase;
+
+    CompanyController(CreateCandidateUseCase createCandidateUseCase) {
+        this.createCandidateUseCase = createCandidateUseCase;
+    }
+
+    @PostMapping("/")
+    public ResponseEntity<Object> create(@RequestBody CompanyEntity companyEntity) {
+        try {
+            var result = this.createCompanyUseCase.execute(companyEntity);
+            return ResponseEntity.ok().body(result);
+        } catch(UserFoundException e) {
+            return ResponseEntity.badRequest().body(e.getMessage());
+        }
+    }
+}

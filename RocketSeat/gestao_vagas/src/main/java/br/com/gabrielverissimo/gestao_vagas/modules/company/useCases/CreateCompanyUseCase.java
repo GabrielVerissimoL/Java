@@ -14,15 +14,15 @@ public class CreateCompanyUseCase {
     @Autowired
     private CompanyRepository companyRepository;
 
-    private void execute(CompanyEntity companyEntity) {
+    public CompanyEntity execute(CompanyEntity companyEntity) {
 
         this.companyRepository
         .FindByUsernameOrEmail(companyEntity.getUsername(), companyEntity.getEmail())
-        .ifPresent((user)) -> {
+        .ifPresent((user) -> {
             throw new UserFoundException();
-        }
+        });
 
-        this.companyRepository.save(companyEntity);
+        return this.companyRepository.save(companyEntity);
     }
 
 }
